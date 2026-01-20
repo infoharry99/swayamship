@@ -116,20 +116,33 @@ const Differentiation = () => {
         </div>
 
         {/* DIFFERENTIATION */}
-        <h3 className="text-center text-2xl font-semibold mt-20 mb-12 text-[#111]">
+        <h3 className="text-center text-3xl font-semibold mt-20 mb-12 text-[#111]">
           Differentiation
         </h3>
 
         {/* GRID */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 max-w-6xl mx-auto">
           {items.map((item, i) => (
             <div
               key={i}
-              className="bg-[#fff7f2] border border-[#e5d5cb]
-              rounded-xl px-6 py-6 flex items-center gap-4"
+              className="
+        bg-[#fff7f2]
+        border border-[#cfc5bd]
+        rounded-2xl
+        px-8 py-8
+        h-[140px]
+        flex flex-col
+        items-start
+        justify-center
+      "
             >
-              <img src={item.icon} alt="" className="w-10 h-10" />
-              <p className="text-sm font-medium text-[#222]">{item.title}</p>
+              {/* ICON (TOP) */}
+              <img src={item.icon} alt="" className="w-10 h-10 mb-4" />
+
+              {/* TEXT (BOTTOM) */}
+              <p className="text-[15px] font-medium text-[#222] leading-snug">
+                {item.title}
+              </p>
             </div>
           ))}
         </div>

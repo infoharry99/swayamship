@@ -2,9 +2,33 @@ import e1 from "../assets/e1.png";
 import e2 from "../assets/e2.png";
 import e3 from "../assets/e3.png";
 import e4 from "../assets/e4.png";
+
+const steps = [
+  {
+    icon: e1,
+    title: "Connect Your Store",
+    highlight: false,
+  },
+  {
+    icon: e2,
+    title: "Choose Courier\nAutomatically",
+    highlight: false,
+  },
+  {
+    icon: e3,
+    title: "Ship Orders Pan-India",
+    highlight: false,
+  },
+  {
+    icon: e4,
+    title: "Track, Manage\n& Get Paid",
+    highlight: true,
+  },
+];
+
 const HowItWorks = () => {
   return (
-    <section className="bg-white py-20">
+    <section className="bg-white py-24">
       <div className="max-w-7xl mx-auto px-6 text-center">
         {/* HEADING */}
         <h2 className="text-3xl md:text-4xl font-semibold mb-3">
@@ -12,52 +36,60 @@ const HowItWorks = () => {
         </h2>
 
         {/* SUBTITLE */}
-        <p className="text-gray-600 text-sm md:text-base mb-14 max-w-2xl mx-auto">
+        <p className="text-gray-600 text-sm md:text-base mb-20 max-w-2xl mx-auto">
           Mobile banking differs from mobile payments, which involves the use of
           a mobile device
         </p>
 
-        {/* STEPS */}
-        <div className="relative flex flex-col md:flex-row items-center justify-between gap-12 md:gap-0">
-          {/* DOTTED LINE */}
-          <div className="hidden md:block absolute top-1/2 left-0 w-full border-t border-dashed border-gray-300 -translate-y-1/2"></div>
-
-          {/* STEP 1 */}
-          <div className="relative z-10 flex flex-col items-center w-[220px]">
-            <img src={e1} alt="" className="w-20 h-20" />
-
-            <p className="font-medium text-sm">Connect Your Store</p>
+        {/* STEPS WRAPPER */}
+        <div className="relative hidden md:flex items-start justify-between">
+          {/* DOTTED CONNECTOR */}
+          {/* DOTTED CONNECTOR */}
+          <div className="absolute top-[60px] left-[110px] right-[110px]">
+            <svg
+              viewBox="0 0 1000 120"
+              preserveAspectRatio="none"
+              className="w-full h-[120px]"
+            >
+              <path
+                d="M0,60 C200,0 300,120 500,60 700,0 800,120 1000,60"
+                fill="none"
+                stroke="#d1d5db"
+                strokeWidth="2"
+                strokeDasharray="4 8"
+              />
+            </svg>
           </div>
 
-          {/* STEP 2 */}
-          <div className="relative z-10 flex flex-col items-center w-[220px]">
-            <img src={e2} alt="" className="w-20 h-20" />
+          {/* STEPS */}
+          {steps.map((step, index) => (
+            <div
+              key={index}
+              className="relative z-10 flex flex-col items-center w-[220px]"
+            >
+              {/* ICON CARD */}
+              <div
+                className={`w-[120px] h-[120px] rounded-2xl flex items-center justify-center
+                `}
+              >
+                <img src={step.icon} alt="" className="w-40 h-40" />
+              </div>
+            </div>
+          ))}
+        </div>
 
-            <p className="font-medium text-sm text-center">
-              Choose Courier
-              <br />
-              Automatically
-            </p>
-          </div>
-
-          {/* STEP 3 */}
-          <div className="relative z-10 flex flex-col items-center w-[220px]">
-            <img src={e3} alt="" className="w-20 h-20" />
-
-            <p className="font-medium text-sm text-center">
-              Ship Orders Pan-India
-            </p>
-          </div>
-
-          {/* STEP 4 (ORANGE HIGHLIGHT) */}
-          <div className="relative z-10 flex flex-col items-center w-[220px]">
-            <img src={e4} alt="" className="w-20 h-20 text-white" />
-
-            <p className="font-medium text-sm text-center">
-              Track, Manage
-              <br />& Get Paid
-            </p>
-          </div>
+        {/* MOBILE STACK */}
+        <div className="md:hidden flex flex-col gap-10">
+          {steps.map((step, index) => (
+            <div key={index} className="flex flex-col items-center">
+              <div
+                className={`w-[120px] h-[120px]  flex items-center justify-center 
+               `}
+              >
+                <img src={step.icon} alt="" className="w-40 h-40" />
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
