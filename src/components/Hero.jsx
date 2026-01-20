@@ -18,7 +18,7 @@ const Hero = () => {
       </div>
 
       {/* RIGHT IMAGE */}
-      <div className="hidden lg:flex justify-center relative w-[460px] h-[560px]">
+      <div className="hidden lg:flex justify-center relative w-[460px]">
         {/* TOP RIGHT BADGE */}
         <div
           className="absolute top-6 right-0 bg-[#FFF1E3] border border-[#F0C9A6]
@@ -73,7 +73,7 @@ const Hero = () => {
         <img
           src={lady}
           alt="hero"
-          className="h-[560px] object-contain relative z-10"
+          className="max-w-full object-contain relative z-10"
         />
       </div>
     </section>
