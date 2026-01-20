@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+body {
+  font-family: "Poppins", sans-serif;
+}
+
+:root {
+  --primary: #ff5e07;
+}
+
+/* Custom utility */
+.bg-primary {
+  background-color: var(--primary);
+}
