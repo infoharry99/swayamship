@@ -1,3 +1,4 @@
+import { MapPin } from "lucide-react";
 import rate from "../assets/d1.png";
 import dashboard from "../assets/d2.png";
 import smart from "../assets/d3.png";
@@ -5,6 +6,7 @@ import cod from "../assets/d4.png";
 import india from "../assets/d5.png";
 import api from "../assets/d6.png";
 import map from "../assets/map.png";
+import differentiate from "../assets/differentiate.png";
 
 const CtaWithDifferentiation = () => {
   const items = [
@@ -28,48 +30,82 @@ export default CtaWithDifferentiation;
 
 const MapTrust = () => {
   return (
-    <section className="relative w-full h-[360px] overflow-hidden bg-white">
-      {/* MAP BACKGROUND */}
+    <section
+      className="relative w-full h-[320px] md:h-[380px] overflow-hidden"
+      style={{
+        backgroundImage: `url(${map})`,
+        backgroundRepeat: "no-repeat",
+        backgroundPosition: "center",
+        backgroundSize: "cover",
+      }}
+    >
+      {/* PIN + RINGS */}
       <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${map})` }}
-      />
+        className="
+    absolute
+    left-[62%] top-[55%]
+    -translate-x-1/2 -translate-y-1/2
+    z-20
+  "
+      >
+        {/* RELATIVE WRAPPER (IMPORTANT) */}
+        <div className="relative w-32 h-32">
+          {/* OUTER SOFT GLOW */}
+          <div className="absolute inset-0 rounded-full bg-[#ff6a00]/20" />
 
-      {/* LOCATION PIN */}
-      <div className="absolute left-[60%] top-[52%] -translate-x-1/2 -translate-y-1/2 z-20">
-        {/* RING 1 */}
-        <div className="absolute w-24 h-24 rounded-full bg-primary/20" />
-        {/* RING 2 */}
-        <div className="absolute w-16 h-16 rounded-full bg-primary/30" />
-        {/* CORE */}
-        <div className="relative w-10 h-10 rounded-full bg-primary flex items-center justify-center">
-          <div className="w-3 h-3 bg-white rounded-full" />
+          {/* MIDDLE RING */}
+          <div className="absolute inset-4 rounded-full bg-[#ff6a00]/35" />
+
+          {/* INNER CORE */}
+          <div className="absolute inset-8 rounded-full bg-[#ff6a00]" />
+
+          {/* PIN ICON (CENTERED) */}
+          <div className="absolute inset-0 flex items-center justify-center">
+            <MapPin size={26} className="text-white" />
+          </div>
         </div>
       </div>
 
-      {/* LABEL */}
-      <div className="absolute left-[40%] top-[24%] z-20">
-        <div className="map-label">Trusted by 5,000+ Sellers Noida</div>
+      {/* TRUSTED LABEL (CLOSE TO PIN) */}
+      <div
+        className="
+    absolute
+    left-1/2 md:left-[42%]
+    top-[20%] md:top-[30%]
+    -translate-x-1/2
+    z-20
+  "
+      >
+        <div
+          className="
+      relative
+      p-[1px]
+      bg-gradient-to-r from-[#3B3B3C] to-[#FF5E07]
+      rounded-tl-[22px]
+      rounded-tr-[22px]
+      rounded-bl-[22px]
+      rounded-br-0
+    "
+        >
+          <div
+            className="
+        bg-white
+        text-xs
+        md:text-[15px] font-medium text-black
+        whitespace-nowrap
+        shadow-[0_6px_12px_rgba(0,0,0,0.12)]
+        rounded-tl-[20px]
+        rounded-tr-[20px]
+        rounded-bl-[20px]
+        rounded-br-0
+      "
+          >
+            <div className="bg-[#A9CFFF1A] py-2 px-4 md:py-4 md:px-8">
+              Trusted by 5,000+ Sellers Noida
+            </div>
+          </div>
+        </div>
       </div>
-
-      <style>
-        {`
-        .map-label {
-          position: relative;
-          background: white;
-          padding: 14px 28px;
-          font-size: 14px;
-          font-weight: 500;
-          border: 1.5px solid #ff6a00;
-          border-radius: 16px 16px 0 16px;
-          box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
-          white-space: nowrap;
-        }
-
-
-
-        `}
-      </style>
     </section>
   );
 };
@@ -88,14 +124,20 @@ const Differentiation = () => {
     <section className="bg-[#fff3eb] py-20">
       <div className="max-w-7xl mx-auto px-6">
         {/* CTA BANNER */}
-        <div className="relative bg-[#ff6a00] rounded-3xl px-10 py-14 text-center text-white overflow-hidden">
-          {/* RIGHT PATTERN */}
-          <div
-            className="absolute right-0 top-0 w-[45%] h-full opacity-30
-            bg-[url('/images/orange-pattern.png')] bg-cover bg-center"
-          />
-
-          <h2 className="text-3xl md:text-4xl font-semibold mb-4">
+        <div
+          className="
+    relative
+    rounded-3xl
+    px-6 md:px-10
+    py-10 md:py-14
+    text-center
+    text-white
+    overflow-hidden
+    bg-primary
+    desktop-bg-image
+  "
+        >
+          <h2 className="text-2xl md:text-4xl font-semibold mb-4">
             Start Shipping Smarter with Swayamship
           </h2>
 
@@ -105,7 +147,7 @@ const Differentiation = () => {
             aptent taciti sociosqu ad litora.
           </p>
 
-          <div className="flex justify-center gap-4 relative z-10">
+          <div className="flex flex-col sm:flex-row justify-center gap-4">
             <button className="px-8 py-3 bg-white text-black font-medium rounded-lg">
               GET STARTED FREE
             </button>
@@ -113,6 +155,20 @@ const Differentiation = () => {
               BOOK DEMO
             </button>
           </div>
+          <style>
+            {`
+            /* Desktop only background image */
+            @media (min-width: 768px) {
+              .desktop-bg-image {
+                background-image: url("${differentiate}");
+                background-repeat: no-repeat;
+                background-position: right center;
+                background-size: contain;
+              }
+            }
+
+            `}
+          </style>
         </div>
 
         {/* DIFFERENTIATION */}

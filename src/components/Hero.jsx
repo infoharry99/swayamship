@@ -9,7 +9,7 @@ const Hero = () => {
     <section className="max-w-7xl mx-auto px-6 py-20 grid grid-cols-1 lg:grid-cols-2 items-center">
       {/* LEFT CONTENT */}
       <div>
-        <h1 className="text-5xl font-bold mb-4">Value-Driven</h1>
+        <h1 className="text-2xl md:text-5xl font-bold mb-4">Value-Driven</h1>
         <p className="text-lg text-gray-700 mb-6">Who it’s for + Benefit</p>
 
         <button className="bg-primary text-white px-6 py-3 rounded-md">
